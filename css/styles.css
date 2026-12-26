@@ -1,0 +1,412 @@
+:root {
+  --brand-primary: #8B5CF6;
+  --brand-primary-dark: #7C3AED;
+  --brand-primary-soft: rgba(139, 92, 246, 0.12);
+  --brand-primary-tint: rgba(139, 92, 246, 0.18);
+  --brand-primary-border: rgba(139, 92, 246, 0.28);
+  --accent-primary: #A3E635;
+  --accent-primary-dark: #84CC16;
+  --accent-soft: #ECFCCB;
+  --accent-text: #365314;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #F9F8FC;
+  color: #1F1B2E;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbars suaves */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: #F5F3FF; border-radius: 999px; }
+::-webkit-scrollbar-thumb { background: #D8CEF0; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #B8A5E3; }
+
+/* Animaciones */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(24px) scale(0.96); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(24px); }
+}
+.view-animate { animation: fadeSlideIn 0.24s ease-out; }
+.modal-animate { animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.toast-enter { animation: toastIn 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+.toast-exit { animation: toastOut 0.2s ease-in forwards; }
+
+/* Sidebar transición */
+.sidebar-nav-item {
+  transition: all 0.16s ease;
+}
+.sidebar-nav-item.active {
+  background: linear-gradient(90deg, var(--brand-primary-tint) 0%, var(--brand-primary-soft) 100%);
+  color: var(--brand-primary-dark);
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--brand-primary-dark);
+}
+.sidebar-nav-item:not(.active):hover {
+  background-color: var(--brand-primary-soft);
+  color: var(--brand-primary-dark);
+}
+
+/* Botones principales parametrizables por empresa */
+.btn-primary {
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-dark) 100%);
+  color: #FFFFFF;
+  transition: all 0.15s ease;
+}
+.btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 18px var(--brand-primary-border);
+  transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-biche {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-primary-dark) 100%);
+  color: var(--accent-text);
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+.btn-biche:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+  transform: translateY(-1px);
+}
+.btn-biche:active { transform: translateY(0); }
+
+/* Enlace dinámico de clases brand/biche a las variables parametrizables */
+html:not(.dark) .bg-brand-600 { background-color: var(--brand-primary-dark) !important; }
+html:not(.dark) .bg-brand-500 { background-color: var(--brand-primary) !important; }
+html:not(.dark) .from-brand-500 { --tw-gradient-from: var(--brand-primary) var(--tw-gradient-from-position) !important; }
+html:not(.dark) .to-brand-600 { --tw-gradient-to: var(--brand-primary-dark) var(--tw-gradient-to-position) !important; }
+html:not(.dark) .bg-brand-50,
+html:not(.dark) .bg-brand-50\/70,
+html:not(.dark) .bg-brand-50\/60,
+html:not(.dark) .bg-brand-50\/40 { background-color: var(--brand-primary-soft) !important; }
+html:not(.dark) .bg-brand-100,
+html:not(.dark) .bg-brand-lavender { background-color: var(--brand-primary-tint) !important; }
+html:not(.dark) .text-brand-600,
+html:not(.dark) .text-brand-700 { color: var(--brand-primary-dark) !important; }
+html:not(.dark) .border-brand-100,
+html:not(.dark) .border-brand-200,
+html:not(.dark) .border-brand-200\/80 { border-color: var(--brand-primary-border) !important; }
+html:not(.dark) .bg-biche-100 { background-color: var(--accent-soft) !important; }
+html:not(.dark) .text-biche-dark { color: var(--accent-text) !important; }
+html:not(.dark) .bg-biche-400 { background-color: var(--accent-primary) !important; }
+html:not(.dark) .bg-biche-500 { background-color: var(--accent-primary-dark) !important; }
+
+/* Tirilla 80mm */
+.thermal-receipt {
+  font-family: 'Courier New', Courier, monospace;
+  width: 100%;
+  max-width: 310px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  color: #111827;
+  border: 1px dashed #CBD5E1;
+  padding: 18px 16px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+}
+
+/* Estilos de impresión: solo imprimir comprobante o recibo activo */
+@media print {
+  body * { visibility: hidden !important; }
+  #print-area, #print-area * { visibility: visible !important; }
+  #print-area {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 80mm !important;
+    margin: 0 !important;
+    padding: 4mm !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #FFFFFF !important;
+  }
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+}
+
+/* Tablas responsivas */
+.data-table th {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6B6580;
+  font-weight: 700;
+  padding: 12px 14px;
+  background: #FAF8FE;
+  border-bottom: 1px solid #EAE6F3;
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #F1EDF8;
+  font-size: 0.875rem;
+  vertical-align: middle;
+}
+.data-table tbody tr {
+  transition: background-color 0.12s ease;
+}
+.data-table tbody tr:hover {
+  background-color: #FCFBFF;
+}
+
+/* Toggle switch */
+.toggle-checkbox:checked + .toggle-track {
+  background-color: #84CC16;
+}
+.toggle-checkbox:checked + .toggle-track .toggle-thumb {
+  transform: translateX(18px);
+}
+.toggle-checkbox:checked + .toggle-track-purple {
+  background-color: #8B5CF6;
+}
+.toggle-checkbox:checked + .toggle-track-purple .toggle-thumb {
+  transform: translateX(18px);
+}
+
+/* Fondo suave pantalla de login */
+.login-bg {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(139, 92, 246, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(163, 230, 53, 0.2) 0%, transparent 40%),
+    #F9F8FC;
+}
+
+/* Transición suave al cambiar tema */
+body, aside, header, .bg-white, .bg-appbg {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* =========================================================================
+   MODO OSCURO (Pastel Dark — Morado Lavanda + Verde Biche)
+   ========================================================================= */
+html.dark,
+html.dark body {
+  background-color: #110E1B;
+  color: #EDE9FE;
+}
+
+html.dark .login-bg {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(139, 92, 246, 0.22) 0%, transparent 44%),
+    radial-gradient(circle at 88% 82%, rgba(132, 204, 22, 0.16) 0%, transparent 40%),
+    #110E1B;
+}
+
+html.dark ::-webkit-scrollbar-track { background: #1A1629; }
+html.dark ::-webkit-scrollbar-thumb { background: #3B3357; }
+html.dark ::-webkit-scrollbar-thumb:hover { background: #52477A; }
+
+/* Superficies principales */
+html.dark .bg-appbg,
+html.dark [class*="bg-appbg/"] {
+  background-color: #110E1B !important;
+}
+html.dark .bg-white,
+html.dark [class*="bg-white/"],
+html.dark .bg-\[\#FCFAFF\],
+html.dark .bg-\[\#F4F2FA\] {
+  background-color: #1A1629 !important;
+}
+html.dark header.bg-white\/95 {
+  background-color: rgba(26, 22, 41, 0.92) !important;
+}
+html.dark aside#sidebar {
+  background-color: #171324 !important;
+}
+
+/* Bordes */
+html.dark .border-borderlight,
+html.dark [class*="border-borderlight/"],
+html.dark .divide-borderlight > :not([hidden]) ~ :not([hidden]) {
+  border-color: #2C2642 !important;
+}
+html.dark .border-brand-100,
+html.dark .border-brand-200,
+html.dark .border-brand-200\/80,
+html.dark .border-brand-200\/70,
+html.dark .border-brand-200\/60 {
+  border-color: rgba(167, 139, 250, 0.3) !important;
+}
+html.dark .border-biche-200,
+html.dark .border-biche-300 {
+  border-color: rgba(163, 230, 53, 0.32) !important;
+}
+
+/* Textos */
+html.dark .text-\[\#241B3E\],
+html.dark .text-\[\#1F1B2E\] {
+  color: #F5F3FF !important;
+}
+html.dark .text-\[\#4A4360\],
+html.dark .text-\[\#5B5374\] {
+  color: #CFC8E6 !important;
+}
+html.dark .text-\[\#6B6580\],
+html.dark .text-\[\#8B83A3\],
+html.dark .text-\[\#9B93B2\],
+html.dark .text-\[\#A098B6\] {
+  color: #9A92B8 !important;
+}
+
+/* Pasteles morados en oscuro */
+html.dark .bg-brand-50,
+html.dark [class*="bg-brand-50/"] {
+  background-color: rgba(139, 92, 246, 0.14) !important;
+}
+html.dark .bg-brand-100,
+html.dark .bg-brand-lavender,
+html.dark .bg-brand-200\/70 {
+  background-color: rgba(139, 92, 246, 0.24) !important;
+}
+html.dark .text-brand-600,
+html.dark .text-brand-700 {
+  color: #C4B5FD !important;
+}
+html.dark .hover\:bg-brand-50:hover {
+  background-color: rgba(139, 92, 246, 0.18) !important;
+}
+html.dark .hover\:bg-brand-100:hover {
+  background-color: rgba(139, 92, 246, 0.28) !important;
+}
+html.dark .hover\:bg-brand-200:hover {
+  background-color: rgba(139, 92, 246, 0.36) !important;
+}
+
+/* Pasteles verde biche en oscuro */
+html.dark .bg-biche-50,
+html.dark [class*="bg-biche-50/"] {
+  background-color: rgba(132, 204, 22, 0.13) !important;
+}
+html.dark .bg-biche-100,
+html.dark .bg-biche-200 {
+  background-color: rgba(163, 230, 53, 0.2) !important;
+}
+html.dark .text-biche-dark,
+html.dark .text-biche-600 {
+  color: #D9F99D !important;
+}
+html.dark .hover\:bg-biche-200:hover {
+  background-color: rgba(163, 230, 53, 0.3) !important;
+}
+html.dark .btn-biche,
+html.dark .btn-biche .text-biche-dark {
+  color: #1A2E05 !important;
+}
+
+/* Badges de alerta en oscuro */
+html.dark .bg-amber-50,
+html.dark [class*="bg-amber-50/"],
+html.dark .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.18) !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+html.dark .text-amber-700,
+html.dark .text-amber-800,
+html.dark .text-amber-900 {
+  color: #FDE68A !important;
+}
+html.dark .bg-rose-50,
+html.dark [class*="bg-rose-50/"],
+html.dark .bg-rose-100 {
+  background-color: rgba(244, 63, 94, 0.18) !important;
+  border-color: rgba(251, 113, 133, 0.35) !important;
+}
+html.dark .text-rose-600,
+html.dark .text-rose-700,
+html.dark .text-rose-900 {
+  color: #FECDD3 !important;
+}
+html.dark .bg-slate-100,
+html.dark .bg-slate-200 {
+  background-color: #272238 !important;
+}
+html.dark .text-slate-500,
+html.dark .text-slate-600,
+html.dark .text-slate-700 {
+  color: #CBD5E1 !important;
+}
+
+/* Sidebar activo en oscuro */
+html.dark .sidebar-nav-item {
+  color: #C9C2E0;
+}
+html.dark .sidebar-nav-item.active {
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.28) 0%, rgba(139, 92, 246, 0.1) 100%);
+  color: #EDE9FE;
+  box-shadow: inset 3px 0 0 #A78BFA;
+}
+html.dark .sidebar-nav-item:not(.active):hover {
+  background-color: rgba(139, 92, 246, 0.14);
+  color: #EDE9FE;
+}
+
+/* Tablas en oscuro */
+html.dark .data-table th {
+  background: #151122;
+  color: #A9A0C9;
+  border-bottom-color: #2C2642;
+}
+html.dark .data-table td {
+  border-bottom-color: #241F38;
+  color: #E5E0F5;
+}
+html.dark .data-table tbody tr:hover {
+  background-color: #201B33;
+}
+
+/* Inputs, selects y textareas en oscuro */
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html.dark select,
+html.dark textarea {
+  background-color: #130F20 !important;
+  border-color: #342C50 !important;
+  color: #F5F3FF !important;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #7D759B !important;
+}
+
+/* Sombras más sutiles en oscuro */
+html.dark .shadow-soft {
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.28);
+}
+html.dark .shadow-card {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.36);
+}
+
+/* La tirilla térmica siempre conserva aspecto de papel blanco real */
+html.dark .thermal-receipt {
+  background-color: #FFFFFF !important;
+  color: #111827 !important;
+  border-color: #CBD5E1 !important;
+}
+html.dark .thermal-receipt * {
+  color: inherit !important;
+}
+html.dark .thermal-receipt .text-slate-600 {
+  color: #475569 !important;
+}
+html.dark .thermal-receipt .text-slate-500 {
+  color: #64748B !important;
+}
